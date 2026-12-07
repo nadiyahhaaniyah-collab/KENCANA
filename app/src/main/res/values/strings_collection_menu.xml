@@ -26,7 +26,7 @@
     <string name="hd_history_menu">Opsi riwayat</string>
     <string name="hd_history_delete">Hapus Riwayat</string>
     <string name="hd_history_delete_title">Hapus riwayat Hunt ini?</string>
-    <string name="hd_history_delete_message">Riwayat dan hasil pribadimu untuk Hunt ini dihapus dari perangkat dan tidak lagi dihitung dalam statistikmu. Data room dan hasil peserta lain tidak ikut terhapus.</string>
+    <string name="hd_history_delete_message">Riwayat dan hasil pribadimu untuk Hunt ini dihapus dari daftar riwayatmu dan tidak lagi dihitung dalam statistikmu. Data room dan hasil peserta lain tidak ikut terhapus.</string>
     <string name="hd_history_deleted">Riwayat dihapus</string>
 
     <!-- Like di Hasil Hunt -->

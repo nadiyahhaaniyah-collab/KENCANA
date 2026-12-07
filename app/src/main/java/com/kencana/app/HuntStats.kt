@@ -1,6 +1,9 @@
 package com.kencana.app
 
 import android.content.Context
+import com.google.firebase.firestore.FieldValue
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.SetOptions
 import java.util.Calendar
 
 /** Satu room beserta kotak-kotak yang sudah selesai di dalamnya. */
@@ -203,13 +206,51 @@ object HuntStats {
     private fun historyPrefs(context: Context, uid: String) =
         context.getSharedPreferences("hunt_history_$uid", Context.MODE_PRIVATE)
 
-    /** Daftar kode room yang riwayatnya sudah dihapus/disembunyikan oleh pengguna [uid] di perangkat ini. */
+    /** Daftar kode room yang riwayatnya sudah dihapus/disembunyikan oleh pengguna [uid]. */
     fun hiddenHistoryCodes(context: Context, uid: String): Set<String> =
         historyPrefs(context, uid).getStringSet("hidden", emptySet())?.toSet().orEmpty()
 
-    /** Tandai kode room sebagai riwayat yang dihapus untuk [uid] agar tidak tampil dan tidak dihitung statistik. */
+    /**
+     * Tandai kode room sebagai riwayat yang dihapus untuk [uid] (lokal + sinkronisasi Firestore)
+     * agar tetap tersembunyi dan tidak dihitung statistik meski aplikasi dipasang ulang.
+     */
     fun hideHistoryCode(context: Context, uid: String, code: String) {
         val updated = hiddenHistoryCodes(context, uid) + code
         historyPrefs(context, uid).edit().putStringSet("hidden", updated).apply()
+        if (code.isNotBlank()) {
+            FirebaseFirestore.getInstance()
+                .collection("users")
+                .document(uid)
+                .set(mapOf("hiddenRoomCodes" to FieldValue.arrayUnion(code)), SetOptions.merge())
+        }
+    }
+
+    /**
+     * Sinkronkan daftar riwayat tersembunyi dari Firestore (`users/{uid}.hiddenRoomCodes`) ke lokal.
+     * Memanggil [onChanged] di main thread bila ada kode baru dari cloud.
+     */
+    fun syncHiddenHistoryCodes(context: Context, uid: String, onChanged: () -> Unit) {
+        val appContext = context.applicationContext
+        val ref = FirebaseFirestore.getInstance().collection("users").document(uid)
+        ref.get().addOnSuccessListener { doc ->
+            val cloud = (doc.get("hiddenRoomCodes") as? List<*>)
+                ?.filterIsInstance<String>()
+                ?.filter { it.isNotBlank() }
+                ?.toSet()
+                .orEmpty()
+            val local = hiddenHistoryCodes(appContext, uid)
+            val merged = local + cloud
+            if (merged != local) {
+                historyPrefs(appContext, uid).edit().putStringSet("hidden", merged).apply()
+                onChanged()
+            }
+            val missingInCloud = local - cloud
+            if (missingInCloud.isNotEmpty()) {
+                ref.set(
+                    mapOf("hiddenRoomCodes" to FieldValue.arrayUnion(*missingInCloud.toTypedArray())),
+                    SetOptions.merge()
+                )
+            }
+        }
     }
 }

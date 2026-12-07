@@ -69,6 +69,11 @@ class ProfileActivity : KencanaActivity() {
         if (FirebaseAuth.getInstance().currentUser == null) return
         bindHeader() // nama/foto bisa berubah dari Edit Profile
         loadShared()
+        HuntStats.syncHiddenHistoryCodes(this, myUid) {
+            if (isDestroyed) return@syncHiddenHistoryCodes
+            fetchCompletedEntries()
+            renderStats()
+        }
         if (friendsReg == null) {
             friendsReg = FriendRepository.listen(
                 onChange = { list ->

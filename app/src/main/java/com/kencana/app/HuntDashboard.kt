@@ -144,6 +144,11 @@ class HuntDashboard(private val activity: Activity, private val page: View) {
         )
         handler.post(ticker)
         loadThumbs()
+        HuntStats.syncHiddenHistoryCodes(activity, myUid) {
+            if (!started) return@syncHiddenHistoryCodes
+            syncEntries()
+            render()
+        }
         render()
     }
 
@@ -624,6 +629,9 @@ class HuntDashboard(private val activity: Activity, private val page: View) {
     private fun deleteHistory(code: String) {
         HuntStats.hideHistoryCode(activity, myUid, code)
         render()
+        if (historyDialog?.isShowing == true) {
+            if (doneRooms.isEmpty()) historyDialog?.dismiss() else showAllHistory()
+        }
 
         val appContext = activity.applicationContext
         Thread {

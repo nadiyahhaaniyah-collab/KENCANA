@@ -15,7 +15,7 @@
     <string name="profile_stats_error">Gagal memuat statistik. Periksa koneksi lalu buka Profile lagi.</string>
     <string name="profile_shared_title">Shared Moments</string>
     <string name="profile_shared_empty">Belum ada momen yang dibagikan ke Profile.</string>
-    <string name="profile_shared_hint">Bagikan hasil Friends Hunt lewat menu ⋮ Bagikan ke Profile.</string>
+    <string name="profile_shared_hint">Untuk menampilkannya di sini, buka hasil Friends Hunt di Collection lalu ketuk menu ⋮ → Bagikan ke Profile.</string>
     <string name="profile_stat_none">–</string>
 
     <!-- Foto profil -->

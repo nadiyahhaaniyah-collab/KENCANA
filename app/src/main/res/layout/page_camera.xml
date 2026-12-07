@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- Top bar: profil (kiri), thumbnail Collection (tengah), Colour Hunt (kanan) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp">
+
+        <FrameLayout
+            android:id="@+id/btnProfile"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/cam_avatar_bg"
+            android:clickable="true"
+            android:contentDescription="@string/cd_profile"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_profile"
+                android:tint="@color/deep_forest" />
+        </FrameLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Thumbnail foto terakhir Collection (menggantikan kartu momen teman) -->
+        <FrameLayout
+            android:id="@+id/btnGallery"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="@drawable/cam_thumb_bg"
+            android:clickable="true"
+            android:clipToOutline="true"
+            android:contentDescription="@string/cd_gallery"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/ivGalleryThumb"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/ivGalleryIcon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_gallery"
+                android:tint="@color/soft_white" />
+        </FrameLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:id="@+id/btnColorHunt"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:background="@drawable/cam_pill_bg"
+            android:clickable="true"
+            android:elevation="4dp"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="18dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_hunt"
+                android:tint="@color/deep_forest" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="@string/colour_hunt"
+                android:textColor="@color/deep_forest"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Area kamera: selalu persegi 1:1 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="20dp">
+
+        <com.kencana.app.SquareFrameLayout
+            android:id="@+id/cameraFrame"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:background="@drawable/cam_frame_bg"
+            android:clipToOutline="true">
+
+            <androidx.camera.view.PreviewView
+                android:id="@+id/previewView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <!-- Tampil saat kamera belum siap / izin belum ada -->
+            <LinearLayout
+                android:id="@+id/cameraPlaceholder"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/cam_frame_fallback"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="32dp">
+
+                <ImageView
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:alpha="0.85"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_camera"
+                    android:tint="@color/soft_white" />
+
+                <TextView
+                    android:id="@+id/placeholderTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center"
+                    android:text="@string/camera_placeholder_title"
+                    android:textColor="@color/soft_white"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/placeholderDesc"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:alpha="0.85"
+                    android:gravity="center"
+                    android:text="@string/camera_placeholder_desc"
+                    android:textColor="@color/soft_white"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/btnPlaceholderAction"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="18dp"
+                    android:background="@drawable/cam_pill_bg"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:minWidth="160dp"
+                    android:paddingStart="24dp"
+                    android:paddingEnd="24dp"
+                    android:text="@string/camera_allow"
+                    android:textColor="@color/deep_forest"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <com.kencana.app.CornerBracketsView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </com.kencana.app.SquareFrameLayout>
+    </FrameLayout>
+
+    <!-- Recent Friend Moments: foto yang dibagikan teman ke akun ini (bukan Collection) -->
+    <LinearLayout
+        android:id="@+id/friendMomentsSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/cd_friend_moments"
+        android:orientation="vertical"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:text="@string/friend_moments_title"
+            android:textColor="@color/soft_white"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:alpha="0.85" />
+
+        <TextView
+            android:id="@+id/tvFriendMomentsState"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:text="@string/friend_moments_loading"
+            android:textColor="@color/soft_white"
+            android:textSize="12sp"
+            android:alpha="0.7" />
+
+        <HorizontalScrollView
+            android:id="@+id/hsFriendMoments"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:overScrollMode="never"
+            android:scrollbars="none"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/friendMomentsList"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp" />
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <!-- Kontrol: flash, shutter besar, ganti kamera -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="112dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="32dp"
+        android:paddingEnd="32dp"
+        android:paddingBottom="12dp">
+
+        <FrameLayout
+            android:id="@+id/btnFlash"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="@drawable/cam_round_btn_bg"
+            android:clickable="true"
+            android:contentDescription="@string/hg_cd_flash_off"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/ivFlash"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_flash_off"
+                android:tint="@color/soft_white" />
+        </FrameLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <FrameLayout
+            android:id="@+id/btnShutter"
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:background="@drawable/cam_shutter_ring"
+            android:clickable="true"
+            android:contentDescription="@string/cd_shutter"
+            android:focusable="true">
+
+            <View
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_gravity="center"
+                android:background="@drawable/cam_shutter_core" />
+        </FrameLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <FrameLayout
+            android:id="@+id/btnSwitchCamera"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="@drawable/cam_round_btn_bg"
+            android:clickable="true"
+            android:contentDescription="@string/cd_flip"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_flip"
+                android:tint="@color/soft_white" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -74,7 +74,8 @@ service cloud.firestore {
 
     // Sistem pertemanan dua arah: hanya participants yang boleh membaca/mengubah
     match /friendships/{pairId} {
-      allow read: if signedIn() && uid() in resource.data.participants;
+      allow get: if signedIn() && (resource == null || uid() in resource.data.participants);
+      allow list: if signedIn() && uid() in resource.data.participants;
       allow create: if signedIn()
         && uid() in request.resource.data.participants
         && request.resource.data.requesterId == uid()

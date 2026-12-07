@@ -1,5 +1,6 @@
 package com.kencana.app
 
+import android.app.Dialog
 import android.graphics.Typeface
 import android.os.Bundle
 import android.view.Gravity
@@ -28,6 +29,7 @@ class FriendProfileActivity : KencanaActivity() {
     private var reg: ListenerRegistration? = null
     private var friendships: List<Friendship>? = null
     private var info: UserInfo? = null
+    private var activeDialog: Dialog? = null
     private lateinit var content: LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -103,6 +105,12 @@ class FriendProfileActivity : KencanaActivity() {
         super.onStop()
     }
 
+    override fun onDestroy() {
+        activeDialog?.dismiss()
+        activeDialog = null
+        super.onDestroy()
+    }
+
     private fun render() {
         if (!::content.isInitialized) return
         content.removeAllViews()
@@ -139,14 +147,25 @@ class FriendProfileActivity : KencanaActivity() {
             this, relation,
             onAdd = { act { FriendRepository.send(otherUid, it) } },
             onAccept = { act { FriendRepository.respond(otherUid, true, it) } },
-            onDecline = { act { FriendRepository.respond(otherUid, false, it) } }
+            onDecline = { act { FriendRepository.respond(otherUid, false, it) } },
+            onRemove = {
+                activeDialog?.dismiss()
+                activeDialog = FriendUi.confirmRemove(this, name) {
+                    act(R.string.friend_removed) { FriendRepository.remove(otherUid, it) }
+                }
+            },
+            showRemoveButton = true
         ), LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(20) })
     }
 
-    private fun act(call: ((Result<Unit>) -> Unit) -> Unit) {
+    private fun act(successRes: Int = 0, call: ((Result<Unit>) -> Unit) -> Unit) {
         call { r ->
             if (isDestroyed) return@call
-            if (r.isFailure) Toast.makeText(this, R.string.friend_action_failed, Toast.LENGTH_SHORT).show()
+            if (r.isFailure) {
+                Toast.makeText(this, R.string.friend_action_failed, Toast.LENGTH_SHORT).show()
+            } else if (successRes != 0) {
+                Toast.makeText(this, successRes, Toast.LENGTH_SHORT).show()
+            }
         }
     }
 

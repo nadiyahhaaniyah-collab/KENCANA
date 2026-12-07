@@ -1,5 +1,8 @@
 package com.kencana.app
 
+import android.app.Activity
+import android.app.AlertDialog
+import android.app.Dialog
 import android.content.Context
 import android.graphics.Typeface
 import android.view.Gravity
@@ -27,13 +30,15 @@ object FriendUi {
             layoutParams = LinearLayout.LayoutParams(dp(ctx, sizeDp), dp(ctx, sizeDp))
         }
 
-    /** Tombol/status sesuai hubungan: Add Friend, Request Sent, Accept + Decline, atau Friends. */
+    /** Tombol/status sesuai hubungan: Add Friend, Request Sent, Accept + Decline, atau Friends / Hapus Teman. */
     fun actions(
         ctx: Context,
         relation: Relation,
         onAdd: () -> Unit,
         onAccept: () -> Unit,
-        onDecline: () -> Unit
+        onDecline: () -> Unit,
+        onRemove: (() -> Unit)? = null,
+        showRemoveButton: Boolean = false
     ): View {
         val row = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -67,8 +72,27 @@ object FriendUi {
                 add(pill(R.string.friend_accept, R.drawable.bg_primary_button, R.color.soft_white, onAccept))
                 add(pill(R.string.friend_decline, R.drawable.bg_outline_button, R.color.primary_text, onDecline))
             }
-            Relation.FRIENDS -> add(pill(R.string.friend_friends, 0, R.color.forest_soft, null))
+            Relation.FRIENDS -> when {
+                onRemove != null && showRemoveButton ->
+                    add(pill(R.string.friend_remove, R.drawable.bg_danger_button, R.color.error_color, onRemove))
+                onRemove != null ->
+                    add(pill(R.string.friend_friends, R.drawable.bg_outline_button, R.color.forest_soft, onRemove))
+                else ->
+                    add(pill(R.string.friend_friends, 0, R.color.forest_soft, null))
+            }
         }
         return row
+    }
+
+    fun confirmRemove(activity: Activity, displayName: String, onConfirmed: () -> Unit): Dialog {
+        val dialog = AlertDialog.Builder(activity)
+            .setTitle(R.string.friend_remove_title)
+            .setMessage(activity.getString(R.string.friend_remove_message, displayName))
+            .setPositiveButton(R.string.delete) { _, _ -> onConfirmed() }
+            .setNegativeButton(R.string.cancel, null)
+            .create()
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(activity.getColor(R.color.error_color))
+        return dialog
     }
 }

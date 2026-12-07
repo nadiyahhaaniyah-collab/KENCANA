@@ -1,5 +1,6 @@
 package com.kencana.app
 
+import android.app.Dialog
 import android.content.Intent
 import android.graphics.Typeface
 import android.os.Bundle
@@ -33,6 +34,7 @@ class FriendsActivity : KencanaActivity() {
     private var searchResult: UserInfo? = null
     private var searchMessage: Int = 0
     private var myUsername: String? = null // null = belum dimuat
+    private var activeDialog: Dialog? = null
 
     private lateinit var searchInput: EditText
     private lateinit var searchButton: TextView
@@ -181,6 +183,12 @@ class FriendsActivity : KencanaActivity() {
         super.onStop()
     }
 
+    override fun onDestroy() {
+        activeDialog?.dismiss()
+        activeDialog = null
+        super.onDestroy()
+    }
+
     // ------------------------------------------------------------------
     // Pencarian
     // ------------------------------------------------------------------
@@ -301,15 +309,25 @@ class FriendsActivity : KencanaActivity() {
             this, relation,
             onAdd = { act { FriendRepository.send(uid, it) } },
             onAccept = { act { FriendRepository.respond(uid, true, it) } },
-            onDecline = { act { FriendRepository.respond(uid, false, it) } }
+            onDecline = { act { FriendRepository.respond(uid, false, it) } },
+            onRemove = {
+                activeDialog?.dismiss()
+                activeDialog = FriendUi.confirmRemove(this, name) {
+                    act(R.string.friend_removed) { FriendRepository.remove(uid, it) }
+                }
+            }
         ))
         return card
     }
 
-    private fun act(call: ((Result<Unit>) -> Unit) -> Unit) {
+    private fun act(successRes: Int = 0, call: ((Result<Unit>) -> Unit) -> Unit) {
         call { r ->
             if (isDestroyed) return@call
-            if (r.isFailure) Toast.makeText(this, R.string.friend_action_failed, Toast.LENGTH_SHORT).show()
+            if (r.isFailure) {
+                Toast.makeText(this, R.string.friend_action_failed, Toast.LENGTH_SHORT).show()
+            } else if (successRes != 0) {
+                Toast.makeText(this, successRes, Toast.LENGTH_SHORT).show()
+            }
         }
     }
 

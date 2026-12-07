@@ -19,6 +19,10 @@
     <string name="friend_accept">Accept</string>
     <string name="friend_decline">Decline</string>
     <string name="friend_friends">Friends</string>
+    <string name="friend_remove">Hapus Teman</string>
+    <string name="friend_remove_title">Hapus teman?</string>
+    <string name="friend_remove_message">%1$s akan dihapus dari daftar temanmu dan tidak lagi melihat momen yang dibagikan ke teman.</string>
+    <string name="friend_removed">Teman dihapus</string>
     <string name="friend_action_failed">Gagal memproses. Periksa koneksi lalu coba lagi.</string>
     <string name="friend_profile_title">Profil Teman</string>
     <string name="profile_friends_count">%d teman</string>

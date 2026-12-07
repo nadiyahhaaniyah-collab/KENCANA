@@ -182,4 +182,26 @@ object FriendRepository {
                 }
             }
     }
+
+    /** Hapus pertemanan (dokumen friendships dihapus untuk kedua pihak). */
+    fun remove(other: String, onResult: (Result<Unit>) -> Unit) {
+        val uid = me()
+        if (uid == null || uid == other) {
+            onResult(Result.failure(IllegalStateException("invalid")))
+            return
+        }
+        val (a, b) = listOf(uid, other).sorted()
+        db.collection(COLLECTION).document("${a}_$b")
+            .delete()
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    fetchAcceptedUids { r ->
+                        r.getOrNull()?.let { SharedMomentRepository.reconcile(it.toSet()) }
+                    }
+                    onResult(Result.success(Unit))
+                } else {
+                    onResult(Result.failure(task.exception ?: Exception("remove failed")))
+                }
+            }
+    }
 }

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Warna target tiap kotak Friends Hunt -->
+    <string name="fh_hint_target_format">Kotak %1$d · cari warna %2$s</string>
+    <string name="fh_hint_retake_target_format">Ambil ulang kotak %1$d · cari warna %2$s</string>
+    <string name="fh_cell_target_format">Kotak %1$d · %2$s</string>
+
+    <!-- Ambil ulang -->
+    <string name="hp_retake_short">Ambil ulang</string>
+    <string name="hp_retake_message">Foto lama tetap dipakai sampai foto baru berhasil disimpan.</string>
+
+    <!-- Collection: hasil grid Friends Hunt -->
+    <string name="detail_friends_grid_format">Friends Hunt · %1$d foto</string>
+    <string name="filter_color_all">All</string>
+    <string name="share_to_profile">Share to Profile</string>
+    <string name="share_to_profile_desc">Hasil ini privat. Aktifkan untuk menampilkannya di profilmu.</string>
+    <string name="share_to_profile_failed">Gagal mengubah pengaturan</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Color Hunt biasa: pilihan audiens (sistem Camera Moment) -->
+    <string name="hunt_share_to">Bagikan kepada</string>
+
+    <!-- Friends Hunt: hanya dua opsi -->
+    <string name="fh_share_title">Bagikan hasil</string>
+    <string name="fh_share_private">Pribadi</string>
+    <string name="fh_share_private_desc">Tersimpan sebagai hasil pribadi dan tidak tampil di Profile.</string>
+    <string name="fh_share_profile">Bagikan ke Profile</string>
+    <string name="fh_share_profile_desc">Hasil ini dapat muncul di Profile-mu.</string>
+</resources>

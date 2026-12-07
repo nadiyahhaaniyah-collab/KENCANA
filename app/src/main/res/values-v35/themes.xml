@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 15+ memaksa edge-to-edge. Untuk tahap awal kita matikan agar
+         top bar tidak tertutup status bar. -->
+    <style name="Theme.KENCANA" parent="Base.Theme.KENCANA">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Dashboard Hunt: judul bagian -->
+    <string name="hd_section_active">HUNT SEDANG BERLANGSUNG</string>
+    <string name="hd_section_history">RIWAYAT HUNT</string>
+    <string name="hd_section_stats">RANKING &amp; STATISTIK</string>
+
+    <!-- Status muat -->
+    <string name="hd_loading">Memuat Hunt…</string>
+    <string name="hd_error_permission">Daftar Hunt belum bisa dimuat. Periksa aturan akses Firestore untuk koleksi rooms.</string>
+    <string name="hd_error_network">Tidak ada koneksi. Daftar Hunt dimuat saat kamu online.</string>
+    <string name="hd_error_generic">Daftar Hunt gagal dimuat. Coba lagi nanti.</string>
+
+    <!-- Empty state Hunt aktif -->
+    <string name="hd_empty_title">Belum ada Hunt yang berlangsung</string>
+    <string name="hd_empty_desc">Buat room baru atau gabung ke room temanmu untuk mulai berburu warna.</string>
+
+    <!-- Kartu Hunt aktif -->
+    <string name="hd_players_format">%1$s · %2$d pemain</string>
+    <string name="hd_players_waiting_format">%1$s · %2$d/%3$d pemain</string>
+    <string name="hd_status_waiting">Menunggu</string>
+    <string name="hd_waiting_hint">Menunggu Host memulai permainan.</string>
+    <string name="hd_timer_left_format">%1$s tersisa</string>
+    <string name="hd_timer_running_format">%1$s berjalan</string>
+    <string name="hd_progress_caption_individual">kotak milikmu selesai</string>
+    <string name="hd_progress_caption_team">kotak tim selesai</string>
+    <string name="hd_players_title_individual">PROGRES PEMAIN</string>
+    <string name="hd_players_title_team">KONTRIBUSI PEMAIN</string>
+    <string name="hd_player_cells_format">%1$d/%2$d</string>
+    <string name="hd_team_cells_format">%1$d kotak</string>
+    <string name="hd_you">Kamu</string>
+    <string name="hd_btn_continue">Lanjutkan Hunt</string>
+    <string name="hd_btn_open_room">Buka Room</string>
+    <string name="hd_btn_see_result">Lihat Hasil</string>
+    <string name="hd_cd_mini_grid">Papan Hunt: %1$d dari %2$d kotak terisi</string>
+
+    <!-- Riwayat -->
+    <string name="hd_history_empty">Belum ada Hunt yang selesai.</string>
+    <string name="hd_history_see_all">Lihat Semua</string>
+    <string name="hd_history_all_title">Semua Riwayat Hunt</string>
+    <string name="hd_status_done">Selesai</string>
+    <string name="hd_status_done_date_format">Selesai · %1$s</string>
+    <string name="hd_label_cells">Kotak</string>
+    <string name="hd_label_score">Score</string>
+    <string name="hd_label_time">Waktu</string>
+    <string name="hd_duration_hm_format">%1$dj %2$02dm</string>
+    <string name="hd_result_win">Menang</string>
+    <string name="hd_result_loss">Kalah</string>
+    <string name="hd_result_draw">Seri</string>
+    <string name="hd_result_solo">Solo</string>
+
+    <!-- Ranking & statistik -->
+    <string name="hd_ranking_title">Friends Ranking</string>
+    <string name="hd_ranking_sub">Berdasarkan jumlah Win</string>
+    <string name="hd_ranking_empty">Belum ada peringkat. Selesaikan Hunt bersama teman (minimal 2 pemain) untuk mulai mengumpulkan Win.</string>
+    <string name="hd_wins_format">%1$d Win</string>
+    <string name="hd_hunts_format">%1$d Hunt</string>
+    <string name="hd_stat_completed">Hunts Completed</string>
+    <string name="hd_stat_wins">Wins</string>
+    <string name="hd_stat_streak">Win Streak</string>
+    <string name="hd_streak_best_format">Terbaik %1$d</string>
+    <string name="hd_champion_title">DAILY CHAMPION</string>
+    <string name="hd_champion_wins_format">%1$d Win hari ini</string>
+    <string name="hd_champion_empty">Belum ada champion hari ini. Menangkan Hunt bersama teman untuk jadi yang pertama!</string>
+    <string name="hd_champion_note">Hanya dari Hunt multiplayer</string>
+
+</resources>

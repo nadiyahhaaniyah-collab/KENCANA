@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Hanya untuk Download ke Galeri di Android 9 ke bawah -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <uses-feature
+        android:name="android.hardware.camera.any"
+        android:required="false" />
+
+    <application
+        android:name=".KencanaApp"
+        android:allowBackup="false"
+        android:icon="@android:drawable/ic_menu_camera"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.KENCANA">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+
+        <activity
+            android:name=".AuthActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".EditProfileActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".FriendsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".FriendProfileActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".FriendMomentActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PreviewActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ComposerActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".DetailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ColorHuntActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ColorHuntCameraActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".GridPreviewActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".HuntResultsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".FriendsGridResultActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".FriendsHuntActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".FriendsHuntCameraActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".RoomActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".RoomSetupActivity"
+            android:exported="false" />
+
+    </application>
+
+</manifest>

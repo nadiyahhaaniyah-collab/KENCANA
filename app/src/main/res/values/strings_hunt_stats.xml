@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hd_champion_history_title">RIWAYAT CHAMPION</string>
+    <string name="hd_champion_history_format">%1$s · %2$s · %3$d Win</string>
+</resources>

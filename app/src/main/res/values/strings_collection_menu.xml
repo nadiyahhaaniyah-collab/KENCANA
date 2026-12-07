@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Menu tiga titik Collection / Detail -->
+    <string name="menu_more">Opsi</string>
+    <string name="menu_edit_caption">Edit Caption</string>
+    <string name="menu_delete_caption">Hapus Caption</string>
+    <string name="menu_delete_photo">Hapus Foto</string>
+    <string name="menu_download">Download ke Galeri</string>
+    <string name="menu_share_profile">Bagikan ke Profile</string>
+    <string name="menu_unshare_profile">Hapus dari Profile</string>
+    <string name="menu_change_audience">Ubah Audiens</string>
+    <string name="audience_updated">Audiens diperbarui</string>
+    <string name="audience_update_failed">Gagal memperbarui audiens. Coba lagi.</string>
+    <string name="menu_caption_deleted">Caption dihapus</string>
+    <string name="menu_caption_none">Foto ini belum punya caption</string>
+    <string name="menu_profile_shared">Dibagikan ke Profile</string>
+    <string name="menu_profile_removed">Dihapus dari Profile</string>
+    <string name="download_saved_format">%1$d foto tersimpan di galeri</string>
+    <string name="download_saved_one">Foto tersimpan di galeri</string>
+    <string name="download_saved_grid">Grid tersimpan di galeri sebagai satu gambar</string>
+    <string name="download_failed">Gagal menyimpan ke galeri</string>
+    <string name="download_permission">Izinkan akses penyimpanan, lalu coba lagi</string>
+    <string name="detail_photo_count_format">%1$d foto</string>
+
+    <!-- Hapus riwayat Hunt -->
+    <string name="hd_history_menu">Opsi riwayat</string>
+    <string name="hd_history_delete">Hapus Riwayat</string>
+    <string name="hd_history_delete_title">Hapus riwayat Hunt ini?</string>
+    <string name="hd_history_delete_message">Riwayat dan hasil pribadimu untuk Hunt ini dihapus dari perangkat dan tidak lagi dihitung dalam statistikmu. Data room dan hasil peserta lain tidak ikut terhapus.</string>
+    <string name="hd_history_deleted">Riwayat dihapus</string>
+
+    <!-- Like di Hasil Hunt -->
+    <string name="hr_like_cd_format">Suka hasil %1$s</string>
+    <string name="hr_like_failed">Gagal menyimpan suka. Coba lagi.</string>
+
+    <!-- Batas pemain -->
+    <string name="gm_players_max_reached">Maksimal 20 pemain per room</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="friends_find_title">Find People</string>
+    <string name="friends_search_hint">Cari username</string>
+    <string name="friends_search">Cari</string>
+    <string name="friends_searching">Mencari…</string>
+    <string name="friends_search_invalid">Username 3–20 karakter: huruf kecil, angka, _ atau .</string>
+    <string name="friends_search_none">Username tidak ditemukan.</string>
+    <string name="friends_search_self">Itu akunmu sendiri.</string>
+    <string name="friends_search_failed">Pencarian gagal. Periksa koneksi lalu coba lagi.</string>
+    <string name="friends_requests_title">Permintaan Teman</string>
+    <string name="friends_empty">No friends yet\nFind people to add friends.</string>
+    <string name="friends_loading">Memuat…</string>
+    <string name="friends_load_failed">Gagal memuat daftar teman. Periksa koneksi.</string>
+    <string name="friends_no_username">Atur username di Edit Profile agar orang lain bisa menemukanmu.</string>
+    <string name="friends_set_username">Atur Username</string>
+    <string name="friend_add">Add Friend</string>
+    <string name="friend_sent">Request Sent</string>
+    <string name="friend_accept">Accept</string>
+    <string name="friend_decline">Decline</string>
+    <string name="friend_friends">Friends</string>
+    <string name="friend_action_failed">Gagal memproses. Periksa koneksi lalu coba lagi.</string>
+    <string name="friend_profile_title">Profil Teman</string>
+    <string name="profile_friends_count">%d teman</string>
+    <string name="profile_friends_incoming">%d permintaan pertemanan baru</string>
+    <string name="profile_friends_failed">Gagal memuat teman.</string>
+    <string name="edit_username_label">Username</string>
+    <string name="edit_username_hint">mis. rina.kencana</string>
+    <string name="edit_username_note">Dipakai teman untuk menemukanmu. Huruf kecil, angka, _ dan .</string>
+    <string name="edit_username_invalid">Username 3–20 karakter: huruf kecil, angka, _ atau .</string>
+    <string name="edit_username_taken">Username sudah dipakai</string>
+</resources>

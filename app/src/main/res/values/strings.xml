@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">KENCANA</string>
+    <string name="app_tagline">Capture moments, share your world, and discover colors together.</string>
+
+    <!-- Navigasi utama -->
+    <string name="nav_camera">Camera</string>
+    <string name="nav_hunt">Hunt</string>
+    <string name="nav_collection">Collection</string>
+
+    <!-- Camera -->
+    <string name="colour_hunt">Colour Hunt</string>
+    <string name="camera_placeholder_title">Pratinjau kamera</string>
+    <string name="camera_placeholder_desc">Menyiapkan kamera…</string>
+    <string name="cd_profile">Profil</string>
+    <string name="cd_gallery">Galeri</string>
+    <string name="cd_shutter">Ambil foto</string>
+    <string name="cd_flip">Ganti kamera depan atau belakang</string>
+    <string name="cd_friend_moments">Momen terbaru dari teman</string>
+    <string name="friend_moments_title">Recent Friend Moments</string>
+    <string name="friend_moments_loading">Memuat momen teman…</string>
+    <string name="friend_moments_empty">Belum ada momen dari teman.</string>
+    <string name="friend_moments_error">Gagal memuat momen teman.</string>
+    <string name="friend_moments_error_permission">Akses ditolak Firestore Rules (sharedMoments). Ketuk untuk coba lagi.</string>
+    <string name="friend_moments_error_network">Koneksi bermasalah saat memuat momen teman. Ketuk untuk coba lagi.</string>
+    <string name="friend_moments_error_code_format">Gagal memuat momen teman (%1$s). Ketuk untuk coba lagi.</string>
+    <string name="friend_moment_title">Momen Teman</string>
+    <string name="friend_moment_unavailable">Momen ini tidak tersedia atau tidak dapat diakses.</string>
+    <string name="time_now">Baru saja</string>
+    <string name="time_minutes_format">%1$d mnt lalu</string>
+    <string name="time_hours_format">%1$d jam lalu</string>
+    <string name="time_days_format">%1$d hari lalu</string>
+
+    <string name="camera_permission_title">Izin kamera dibutuhkan</string>
+    <string name="camera_permission_desc">KENCANA memakai kamera internal untuk mengambil momen dan berburu warna.</string>
+    <string name="camera_permission_denied_desc">Izin kamera ditolak. Aktifkan lewat pengaturan aplikasi agar kamera bisa dipakai.</string>
+    <string name="camera_allow">Izinkan kamera</string>
+    <string name="camera_open_settings">Buka pengaturan</string>
+    <string name="camera_unavailable_title">Kamera tidak tersedia</string>
+    <string name="camera_unavailable_desc">Perangkat ini tidak memiliki kamera yang bisa dipakai, atau kamera sedang digunakan aplikasi lain.</string>
+    <string name="camera_flip_unavailable">Kamera lain tidak tersedia di perangkat ini</string>
+    <string name="camera_not_ready">Kamera belum siap</string>
+    <string name="photo_saved">Foto tersimpan</string>
+    <string name="photo_save_failed">Gagal menyimpan foto. Coba lagi.</string>
+
+    <!-- Preview setelah ambil foto -->
+    <string name="preview_hint">Suka dengan hasilnya?</string>
+    <string name="preview_hint_hunt">Sudah sesuai warna yang dicari?</string>
+    <string name="preview_retake">Ambil ulang</string>
+    <string name="preview_continue">Lanjut</string>
+    <string name="preview_save">Simpan</string>
+
+    <!-- Photo Composer -->
+    <string name="cd_back">Kembali</string>
+    <string name="cd_photo_preview">Pratinjau foto</string>
+    <string name="composer_title">Momen baru</string>
+    <string name="composer_caption_hint">Tambahkan caption…</string>
+    <string name="composer_share_to">Bagikan ke</string>
+    <string name="composer_audience_note">Pilih Semua Teman atau Teman Tertentu agar momen tampil di Recent Friend Moments temanmu.</string>
+    <string name="composer_save">Simpan Momen</string>
+    <string name="composer_saving">Menyimpan…</string>
+    <string name="composer_saved">Momen tersimpan</string>
+    <string name="composer_save_failed">Gagal menyimpan momen. Coba lagi.</string>
+    <string name="composer_share_failed">Gagal membagikan momen ke teman. Periksa koneksi lalu coba lagi.</string>
+    <string name="composer_photo_missing">Foto tidak ditemukan</string>
+    <string name="composer_load_failed">Foto gagal dimuat</string>
+    <string name="composer_discard_title">Buang foto ini?</string>
+    <string name="composer_discard_message">Foto yang belum disimpan akan dihapus.</string>
+    <string name="composer_discard">Buang</string>
+
+    <string name="audience_sheet_title">Bagikan ke siapa?</string>
+    <string name="audience_all">Semua Teman</string>
+    <string name="audience_all_desc">Semua teman yang terhubung bisa melihat.</string>
+    <string name="audience_specific">Teman Tertentu</string>
+    <string name="audience_specific_desc">Pilih teman yang boleh melihat.</string>
+    <string name="audience_only_me">Hanya Saya</string>
+    <string name="audience_only_me_desc">Foto hanya untuk dirimu.</string>
+    <string name="audience_unavailable">Tersedia setelah akun dan pertemanan aktif</string>
+    <string name="friend_picker_title">Pilih Teman</string>
+    <string name="friend_picker_empty">Belum ada teman. Tambahkan teman di Profile → Teman.</string>
+    <string name="friend_picker_none_selected">Pilih minimal satu teman.</string>
+
+    <!-- Hunt -->
+    <string name="hunt_title">Hunt</string>
+    <string name="hunt_subtitle">Cari warna dan buat momen bersama.</string>
+    <string name="section_color_hunt">Color Hunt</string>
+    <string name="section_friends_hunt">Friends Hunt</string>
+    <string name="color_hunt_headline">Berburu sembilan warna</string>
+    <string name="color_hunt_desc">Kumpulkan foto objek berdasarkan warnanya.</string>
+    <string name="friends_hunt_headline">Bermain bersama teman</string>
+    <string name="friends_hunt_desc">Buat room dan selesaikan papan warna bersama.</string>
+    <string name="create_room">Create Room</string>
+    <string name="join_room">Join Room</string>
+
+    <!-- Color Hunt (pilih warna + kamera) -->
+    <string name="color_hunt_title">Color Hunt</string>
+    <string name="color_hunt_pick">Pilih warna yang ingin kamu cari</string>
+    <string name="color_black">Hitam</string>
+    <string name="color_white">Putih</string>
+    <string name="color_red">Merah</string>
+    <string name="color_green">Hijau</string>
+    <string name="color_yellow">Kuning</string>
+    <string name="color_blue">Biru</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_purple">Ungu</string>
+    <string name="color_orange">Orange</string>
+    <string name="cd_color_tile">Pilih warna %1$s</string>
+    <string name="cd_close">Tutup</string>
+    <string name="hunt_target_format">Cari: %1$s</string>
+    <string name="hunt_hint_format">Temukan objek berwarna %1$s!</string>
+    <string name="hunt_camera_permission_needed">Izin kamera dibutuhkan untuk berburu warna. Aktifkan lewat pengaturan aplikasi.</string>
+    <string name="hunt_count_format">%1$d foto</string>
+    <string name="hunt_saved_format">Foto %1$s tersimpan</string>
+
+    <!-- Friends Hunt -->
+    <string name="friends_hunt_title">Friends Hunt</string>
+    <string name="friends_hunt_tagline">Bermain bersama teman\ndalam misi foto warna!</string>
+    <string name="cd_friends_illustration">Ilustrasi tiga teman bermain bersama</string>
+
+    <string name="join_room_title">Gabung ke room</string>
+    <string name="join_room_code_hint">Kode room (6 karakter)</string>
+    <string name="room_title">Room</string>
+    <string name="room_loading">Memuat room…</string>
+    <string name="room_code_label">KODE ROOM</string>
+    <string name="room_code_hint">Bagikan kode ini ke temanmu</string>
+    <string name="room_code_copied">Kode disalin</string>
+    <string name="room_copy">Salin</string>
+    <string name="room_share">Bagikan</string>
+    <string name="room_share_text_format">Ayo main Friends Hunt di KENCANA! Gabung ke room dengan kode: %1$s</string>
+    <string name="room_members_format">ANGGOTA (%1$d/%2$d)</string>
+    <string name="room_you">(kamu)</string>
+    <string name="room_host">Pembuat</string>
+    <string name="room_progress_format">%1$d dari %2$d warna ditemukan</string>
+    <string name="room_complete">Papan selesai! Semua warna ditemukan 🎉</string>
+    <string name="room_tile_open">Belum ditemukan</string>
+    <string name="room_tile_found_format">✓ %1$s</string>
+    <string name="room_tile_taken_format">%1$s sudah ditemukan oleh %2$s</string>
+    <string name="room_claim_success_format">Warna %1$s ditandai di papan room</string>
+    <string name="room_claim_taken_format">Warna %1$s sudah lebih dulu ditemukan temanmu. Fotomu tetap tersimpan.</string>
+    <string name="room_claim_failed">Foto tersimpan, tapi warna belum bisa ditandai di room. Periksa koneksi internetmu.</string>
+    <string name="room_leave">Keluar dari room</string>
+    <string name="room_leave_title">Keluar dari room ini?</string>
+    <string name="room_leave_message">Kamu bisa gabung lagi kapan saja dengan kode room yang sama.</string>
+    <string name="room_leave_failed">Gagal keluar dari room. Coba lagi.</string>
+    <string name="room_error_not_signed_in">Masuk ke akunmu dulu untuk bermain bersama teman.</string>
+    <string name="room_error_code_invalid">Kode room harus 6 karakter.</string>
+    <string name="room_error_not_found">Room dengan kode ini tidak ditemukan.</string>
+    <string name="room_error_full">Room sudah penuh.</string>
+    <string name="room_error_permission">Akses ditolak. Pastikan Cloud Firestore dan aturan keamanannya sudah diaktifkan di Firebase Console.</string>
+
+    <!-- Collection -->
+    <string name="collection_title">Collection</string>
+    <string name="filter_all">All</string>
+    <string name="filter_camera_moments">Camera Moments</string>
+    <string name="filter_color_hunt">Color Hunt</string>
+    <string name="filter_friends_hunt">Friends Hunt</string>
+    <string name="collection_empty_title">Belum ada foto</string>
+    <string name="collection_empty_desc">Foto yang kamu simpan akan muncul di sini.</string>
+    <string name="collection_empty_filter_title">Belum ada foto di kategori ini</string>
+    <string name="collection_empty_filter_desc">Foto yang masuk kategori ini akan muncul di sini.</string>
+    <string name="cd_moment_thumb">Buka detail foto</string>
+
+    <!-- Detail momen -->
+    <string name="detail_title">Detail momen</string>
+    <string name="detail_info_format">%1$s · %2$s</string>
+    <string name="detail_color_format">Color Hunt · %1$s</string>
+    <string name="detail_friends_color_format">Friends Hunt · %1$s</string>
+    <string name="detail_edit_caption">Edit</string>
+    <string name="detail_delete">Hapus foto</string>
+    <string name="detail_delete_title">Hapus foto ini?</string>
+    <string name="detail_delete_message">Foto akan dihapus permanen dari perangkat ini.</string>
+    <string name="detail_deleted">Foto dihapus</string>
+    <string name="detail_delete_failed">Gagal menghapus foto. Coba lagi.</string>
+    <string name="detail_caption_saved">Caption diperbarui</string>
+    <string name="detail_caption_failed">Gagal memperbarui caption</string>
+    <string name="detail_not_found">Foto tidak ditemukan</string>
+
+    <!-- Edit momen (caption) -->
+    <string name="edit_title">Edit momen</string>
+    <string name="edit_caption_label">Caption</string>
+    <string name="edit_cancel">Batal</string>
+    <string name="edit_save">Simpan</string>
+    <string name="edit_saved">Momen diperbarui</string>
+    <string name="edit_failed">Gagal memperbarui momen. Coba lagi.</string>
+
+    <!-- Autentikasi -->
+    <string name="auth_login">Masuk</string>
+    <string name="auth_register">Daftar</string>
+    <string name="auth_name_hint">Nama</string>
+    <string name="auth_email_hint">Email</string>
+    <string name="auth_password_hint">Kata sandi</string>
+    <string name="auth_submit_login">Masuk</string>
+    <string name="auth_submit_register">Buat Akun</string>
+    <string name="auth_loading">Memproses…</string>
+
+    <string name="err_name_required">Nama wajib diisi</string>
+    <string name="err_name_short">Nama minimal 2 karakter</string>
+    <string name="err_email_required">Email wajib diisi</string>
+    <string name="err_email_invalid">Format email tidak valid</string>
+    <string name="err_password_required">Kata sandi wajib diisi</string>
+    <string name="err_password_short">Kata sandi minimal 6 karakter</string>
+
+    <string name="err_auth_email_in_use">Email ini sudah terdaftar. Coba masuk.</string>
+    <string name="err_auth_weak_password">Kata sandi terlalu lemah. Gunakan minimal 6 karakter.</string>
+    <string name="err_auth_invalid_credential">Email atau kata sandi salah.</string>
+    <string name="err_auth_user_not_found">Akun dengan email ini tidak ditemukan.</string>
+    <string name="err_auth_user_disabled">Akun ini dinonaktifkan.</string>
+    <string name="err_auth_too_many">Terlalu banyak percobaan. Coba lagi beberapa menit lagi.</string>
+    <string name="err_auth_network">Tidak ada koneksi internet. Periksa koneksimu lalu coba lagi.</string>
+    <string name="err_auth_not_enabled">Login email belum diaktifkan di Firebase Console.</string>
+    <string name="err_auth_unknown">Terjadi kesalahan. Coba lagi.</string>
+
+    <!-- Profil -->
+    <string name="profile_default_name">Pengguna KENCANA</string>
+    <string name="profile_photos_label">Momen tersimpan</string>
+    <string name="profile_logout">Keluar</string>
+    <string name="logout_title">Keluar dari akun?</string>
+    <string name="logout_message">Kamu perlu masuk lagi untuk memakai KENCANA.</string>
+
+    <!-- Friends Hunt dan Game Room -->
+    <string name="fh_btn_preview">Lihat hasil</string>
+    <string name="fh_btn_result">Lihat hasil</string>
+    <string name="fh_btn_take_format">Isi %1$d/%2$d kotak</string>
+    <string name="fh_cd_preview_cell_format">Kotak %1$d</string>
+    <string name="fh_cell_empty">Belum ada foto</string>
+    <string name="fh_cell_filled">Kotak ini sudah terisi</string>
+    <string name="fh_cell_loading">Memuat foto…</string>
+    <string name="fh_cell_saved_format">Kotak %1$d tersimpan</string>
+    <string name="fh_cell_title_format">Kotak %1$d</string>
+    <string name="fh_cell_unavailable">Foto tidak tersedia</string>
+    <string name="fh_ended_message_complete">Semua kotak sudah terisi.</string>
+    <string name="fh_ended_message_partial_format">Permainan berakhir. %1$d dari %2$d kotak terisi.</string>
+    <string name="fh_ended_title">Permainan selesai</string>
+    <string name="fh_filled_format">%1$d kotak terisi</string>
+    <string name="fh_game_ended">Permainan sudah berakhir.</string>
+    <string name="fh_grid_full">Semua kotak sudah terisi!</string>
+    <string name="fh_hint_cell_format">Ambil foto untuk kotak %1$d.</string>
+    <string name="fh_hint_complete">Semua kotak sudah terisi. Kamu bisa melihat hasilnya.</string>
+    <string name="fh_hint_retake_format">Ambil ulang foto kotak %1$d.</string>
+    <string name="fh_hint_shared">Pilih kotak yang belum terisi, lalu foto objek sesuai target.</string>
+    <string name="fh_loading">Memuat permainan…</string>
+    <string name="fh_moved_format">Kotakmu berubah menjadi kotak %1$d.</string>
+    <string name="fh_no_free">Tidak ada kotak kosong yang tersedia.</string>
+    <string name="fh_not_started">Permainan belum dimulai.</string>
+    <string name="fh_ok">OK</string>
+    <string name="fh_preview_ended_hint">Permainan selesai. Kamu masih bisa melihat hasil foto.</string>
+    <string name="fh_preview_incomplete">Semua kotak belum terisi.</string>
+    <string name="fh_preview_incomplete_ended">Permainan sudah berakhir sebelum semua kotak terisi.</string>
+    <string name="fh_preview_loading">Sebagian foto masih dimuat. Tunggu sebentar lalu coba lagi.</string>
+    <string name="fh_progress_format">Kotak %1$d/%2$d</string>
+    <string name="fh_queued">Foto belum terkirim. Akan dicoba lagi saat koneksi tersedia.</string>
+    <string name="fh_result_mine_complete">Kamu menyelesaikan semua kotak.</string>
+    <string name="fh_result_mine_partial_format">Kamu menyelesaikan %1$d dari %2$d kotak.</string>
+    <string name="fh_retake_done_format">Foto kotak %1$d berhasil diperbarui.</string>
+    <string name="fh_retake_ended">Permainan sudah berakhir. Foto tidak dapat diambil ulang.</string>
+    <string name="fh_retake_failed">Gagal memperbarui foto. Coba lagi.</string>
+    <string name="fh_retake_not_owner_format">Kotak ini diisi oleh %1$s dan hanya pemiliknya yang dapat mengambil ulang.</string>
+    <string name="fh_retaking">Memperbarui foto…</string>
+    <string name="fh_still_sending_format">Masih mengirim %1$d foto. Tunggu sebentar sebelum menyimpan hasil.</string>
+    <string name="fh_summary_flow">Alur</string>
+    <string name="fh_summary_flow_individual">Setiap pemain mengisi papan masing-masing dengan target yang sama.</string>
+    <string name="fh_summary_flow_shared">Semua pemain mengisi satu papan bersama; setiap kotak hanya dapat diisi satu kali.</string>
+
+    <!-- Durasi Game Room -->
+    <string name="gm_duration_no_limit">Tanpa batas waktu</string>
+    <string name="gm_duration_host">Diakhiri Host</string>
+    <string name="gm_duration_note_no_limit">Permainan tidak memiliki batas waktu. Host dapat mengakhiri permainan kapan saja.</string>
+    <string name="gm_duration_note_host">Tidak ada hitung mundur. Permainan berakhir saat Host mengakhirinya.</string>
+    <string name="gm_duration_note_timer">Permainan akan berakhir otomatis saat waktu habis.</string>
+
+    <!-- Umum -->
+    <string name="coming_soon">Fitur ini hadir di tahap berikutnya</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="done">Done</string>
+
+</resources>

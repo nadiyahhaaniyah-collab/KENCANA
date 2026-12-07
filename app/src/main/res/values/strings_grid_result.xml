@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gr_title">Hasil Friends Hunt</string>
+    <string name="gr_not_found">Hasil Friends Hunt tidak ditemukan</string>
+    <string name="gr_meta_format">Room %1$s · %2$s</string>
+</resources>

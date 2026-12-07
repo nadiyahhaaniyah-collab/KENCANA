@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Color Hunt: pilih ukuran grid -->
+    <string name="hg_pick_size">Pilih ukuran grid</string>
+    <string name="hg_pick_desc">Ambil foto satu per satu. Setiap foto mengisi kotak berikutnya, lalu semuanya menjadi satu karya grid.</string>
+    <string name="hg_size_format">%1$d kotak</string>
+    <string name="hg_grid_format">%1$d × %2$d</string>
+    <string name="hg_start">Mulai berburu</string>
+    <string name="hg_resume_title">Sesi belum selesai</string>
+    <string name="hg_resume_progress_format">%1$d dari %2$d foto terisi · grid %3$d kotak</string>
+    <string name="hg_resume_complete_format">Semua %1$d kotak sudah terisi</string>
+    <string name="hg_resume">Lanjutkan</string>
+    <string name="hg_discard">Hapus sesi</string>
+    <string name="hg_replace_title">Mulai sesi baru?</string>
+    <string name="hg_replace_message">Sesi sebelumnya (%1$d foto) akan dihapus.</string>
+    <string name="hg_replace_confirm">Mulai baru</string>
+    <string name="hg_discard_title">Hapus sesi ini?</string>
+    <string name="hg_discard_message">Semua foto di sesi ini akan dihapus.</string>
+
+    <!-- Kamera sesi -->
+    <string name="hg_target_format">Kotak %1$d/%2$d · %3$s</string>
+    <string name="hg_hint_retake_format">Ambil ulang kotak %1$d</string>
+    <string name="hg_cd_cell_format">Kotak %1$d</string>
+    <string name="hg_cell_saved_format">Kotak %1$d tersimpan</string>
+    <string name="hg_grid_full">Semua kotak terisi!</string>
+
+    <!-- Flash -->
+    <string name="hg_flash_unavailable">Flash tidak tersedia di kamera ini</string>
+    <string name="hg_cd_flash_on">Flash menyala. Ketuk untuk mematikan</string>
+    <string name="hg_cd_flash_off">Flash mati. Ketuk untuk menyalakan</string>
+</resources>

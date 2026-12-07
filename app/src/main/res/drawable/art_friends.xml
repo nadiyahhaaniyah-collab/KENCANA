@@ -1,0 +1,34 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp" android:height="150dp"
+    android:viewportWidth="240" android:viewportHeight="150">
+
+    <!-- latar blob -->
+    <path android:fillColor="#CFD9C4"
+        android:pathData="M15,85 a105,58 0 1,0 210,0 a105,58 0 1,0 -210,0"/>
+
+    <!-- teman kiri -->
+    <path android:fillColor="#D7A69C"
+        android:pathData="M40,125 a22,30 0 0,1 44,0 z"/>
+    <path android:fillColor="#F1C9A5"
+        android:pathData="M48,70 a14,14 0 1,0 28,0 a14,14 0 1,0 -28,0"/>
+    <path android:fillColor="#263B50"
+        android:pathData="M47,70 a15,15 0 0,1 30,0 z"/>
+
+    <!-- teman kanan -->
+    <path android:fillColor="#82977A"
+        android:pathData="M156,125 a22,30 0 0,1 44,0 z"/>
+    <path android:fillColor="#F1C9A5"
+        android:pathData="M164,70 a14,14 0 1,0 28,0 a14,14 0 1,0 -28,0"/>
+    <path android:fillColor="#173D32"
+        android:pathData="M163,70 a15,15 0 0,1 30,0 z"/>
+
+    <!-- teman tengah + ponsel -->
+    <path android:fillColor="#426B57"
+        android:pathData="M92,125 a28,36 0 0,1 56,0 z"/>
+    <path android:fillColor="#F1C9A5"
+        android:pathData="M104,58 a16,16 0 1,0 32,0 a16,16 0 1,0 -32,0"/>
+    <path android:fillColor="#173D32"
+        android:pathData="M103,58 a17,17 0 0,1 34,0 z"/>
+    <path android:fillColor="#263B50"
+        android:pathData="M114,100h12v17h-12z"/>
+</vector>

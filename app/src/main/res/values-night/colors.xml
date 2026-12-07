@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark KENCANA: Balanced Soft Botanical versi gelap (hijau hutan, bukan hitam pekat) -->
+    <color name="surface_light">#172B25</color>
+    <color name="card_surface">#263B32</color>
+    <color name="surface_secondary">#31483D</color>
+    <color name="divider_color">#3F574B</color>
+
+    <color name="primary_text">#E8EDE4</color>
+    <color name="secondary_text">#A9B5A5</color>
+    <color name="disabled_text">#7A877A</color>
+
+    <!-- Judul/ikon di atas permukaan gelap -->
+    <color name="deep_forest">#D5E6DB</color>
+    <color name="forest_soft">#5B8C73</color>
+    <color name="success_color">#5B8C73</color>
+    <color name="sage_green">#6F8F7C</color>
+    <color name="soft_cream">#1F3A2E</color>
+    <color name="dusty_rose">#9A6259</color>
+    <color name="error_color">#D46A6A</color>
+</resources>

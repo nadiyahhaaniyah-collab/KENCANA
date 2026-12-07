@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Permukaan kartu/sheet/pill. Light = Soft White; Dark ditimpa di values-night. -->
+    <color name="card_surface">#FFFDF7</color>
+    <!-- Warna tetap Light untuk gambar hasil download (tidak ikut tema) -->
+    <color name="export_empty_cell">#F3F1E8</color>
+</resources>

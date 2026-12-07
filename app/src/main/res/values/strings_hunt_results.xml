@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Halaman Hasil Hunt (hanya untuk peserta room) -->
+    <string name="hr_title">Hasil Hunt</string>
+    <string name="hr_loading">Memuat hasil…</string>
+    <string name="hr_room_format">Room %1$s</string>
+    <string name="hr_cells_format">%1$d kotak</string>
+    <string name="hr_participants_format">%1$d peserta</string>
+    <string name="hr_my_score_format">Skor kamu: %1$d/%2$d</string>
+    <string name="hr_team_result_format">Hasil tim: %1$d/%2$d kotak</string>
+    <string name="hr_participants_title">PESERTA</string>
+    <string name="hr_contrib_title">KONTRIBUSI PEMAIN</string>
+    <string name="hr_contrib_format">%1$d kotak</string>
+    <string name="hr_view_grid">Lihat Grid</string>
+    <string name="hr_grid_title_format">Grid %1$s</string>
+    <string name="hr_grid_team_note">Grid tim. Kotak berbingkai hijau adalah kontribusi %1$s.</string>
+    <string name="hr_close">Tutup</string>
+    <string name="hr_not_member">Hasil ini hanya bisa dilihat peserta room</string>
+    <string name="hr_permission_denied">Akses ke hasil ditolak oleh aturan Firestore (rooms / entries / photos). Periksa Firestore Rules.</string>
+    <string name="hr_load_failed">Gagal memuat hasil. Periksa koneksi lalu coba lagi.</string>
+    <string name="hr_photo_failed">Foto tidak tersedia</string>
+    <string name="hr_cell_empty">Kosong</string>
+    <string name="detail_view_results">Lihat Hasil Peserta</string>
+</resources>

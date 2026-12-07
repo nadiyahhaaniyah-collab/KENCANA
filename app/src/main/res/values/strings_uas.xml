@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pencarian Collection -->
+    <string name="collection_search_hint">Cari caption, warna, atau kode room…</string>
+    <string name="collection_empty_search_title">Tidak ada hasil ditemukan</string>
+    <string name="collection_empty_search_desc">Coba kata kunci lain untuk mencari fotomu.</string>
+
+    <!-- Simbol tombol jumlah pemain di Create Room -->
+    <string name="gm_players_minus">−</string>
+    <string name="gm_players_plus">+</string>
+</resources>

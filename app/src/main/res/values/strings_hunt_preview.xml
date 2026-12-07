@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hp_title">Preview Grid</string>
+    <string name="hp_subtitle_format">%1$d foto · grid %2$d × %3$d</string>
+    <string name="hp_hint">Ketuk satu kotak untuk mengambil ulang fotonya. Foto lain tidak berubah.</string>
+    <string name="hp_next">Lanjut ke caption</string>
+    <string name="hp_save">Simpan</string>
+    <string name="hp_caption_title">Caption</string>
+    <string name="hp_caption_hint">Tulis caption untuk hasil Color Hunt ini…</string>
+    <string name="hp_caption_count_format">%1$d/%2$d</string>
+    <string name="hp_back_to_grid">Kembali ke grid</string>
+    <string name="hp_cell_title_format">Kotak %1$d · %2$s</string>
+    <string name="hp_retake">Ambil ulang foto ini</string>
+    <string name="hp_saved">Color Hunt tersimpan</string>
+    <string name="hp_save_failed">Gagal menyimpan hasil. Foto sesi tetap aman, coba lagi.</string>
+</resources>

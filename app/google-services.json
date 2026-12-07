@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "963453697268",
+    "project_id": "kencana-21b99",
+    "storage_bucket": "kencana-21b99.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:963453697268:android:356f31d2fa5ac4311a72a1",
+        "android_client_info": {
+          "package_name": "com.kencana.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD8eqHgq3sl6HG8N3JZNYX9g56FuKgO8OA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

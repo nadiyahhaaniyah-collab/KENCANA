@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_settings">Pengaturan</string>
+    <string name="profile_edit">Edit Profile</string>
+    <string name="profile_edit_hint">Nama tampilan</string>
+    <string name="profile_edit_saved">Profil diperbarui</string>
+    <string name="profile_edit_empty">Nama tidak boleh kosong</string>
+    <string name="profile_edit_failed">Gagal menyimpan profil</string>
+    <string name="edit_name_label">Nama</string>
+    <string name="edit_name_too_long">Nama maksimal 30 karakter</string>
+    <string name="edit_save_failed">Gagal menyimpan. Periksa koneksi lalu coba lagi.</string>
+    <string name="profile_friends_title">Teman</string>
+    <string name="profile_view_all">Lihat Semua</string>
+    <string name="profile_friends_unavailable">Data teman belum tersedia: sistem pertemanan belum ditemukan di project.</string>
+    <string name="profile_stats_error">Gagal memuat statistik. Periksa koneksi lalu buka Profile lagi.</string>
+    <string name="profile_shared_title">Shared Moments</string>
+    <string name="profile_shared_empty">Belum ada momen yang dibagikan ke Profile.</string>
+    <string name="profile_shared_hint">Bagikan hasil Friends Hunt lewat menu ⋮ Bagikan ke Profile.</string>
+    <string name="profile_stat_none">–</string>
+
+    <!-- Foto profil -->
+    <string name="photo_title">Foto Profil</string>
+    <string name="photo_add">Tambah Foto Profil</string>
+    <string name="photo_change">Ganti Foto Profil</string>
+    <string name="photo_remove">Hapus Foto Profil</string>
+    <string name="photo_remove_title">Hapus foto profil?</string>
+    <string name="photo_remove_message">Foto profilmu akan dihapus.</string>
+    <string name="photo_remove_confirm">Hapus</string>
+    <string name="photo_removed">Foto profil dihapus</string>
+    <string name="profile_photo_saved">Foto profil diperbarui</string>
+    <string name="photo_failed">Foto tidak bisa dipilih atau dibaca. Coba foto lain.</string>
+    <string name="photo_no_picker">Tidak ada aplikasi galeri yang tersedia.</string>
+    <string name="photo_hint">Ketuk foto untuk mengubah</string>
+
+    <!-- Pengaturan -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_section_account">Akun</string>
+    <string name="settings_section_privacy">Privasi</string>
+    <string name="settings_section_appearance">Tampilan</string>
+    <string name="settings_section_other">Lainnya</string>
+    <string name="settings_account_info">Informasi Akun</string>
+    <string name="settings_change_password">Ubah Kata Sandi</string>
+    <string name="settings_privacy">Privasi &amp; Berbagi</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_about">Tentang</string>
+
+    <string name="settings_privacy_message">Hanya Saya — aktif. Momen tetap disimpan pribadi di akunmu (termasuk cadangan privat di cloud) dan tidak dibagikan ke siapa pun.\n\nSemua Teman — foto dibagikan ke seluruh teman yang sudah terhubung dan tampil di Recent Friend Moments.\n\nTeman Tertentu — hanya teman yang kamu pilih yang dapat melihat momen tersebut.\n\nHasil Friends Hunt hanya tampil di halaman Profile milikmu jika kamu memilih Bagikan ke Profile. Kamu bisa menghapusnya dari Profile kapan saja tanpa menghapusnya dari Collection.</string>
+
+    <string name="acct_email">Email</string>
+    <string name="acct_name">Nama</string>
+    <string name="acct_created">Akun dibuat</string>
+    <string name="acct_verified">Email terverifikasi</string>
+    <string name="acct_yes">Ya</string>
+    <string name="acct_no">Belum</string>
+    <string name="acct_unknown">Tidak tersedia</string>
+
+    <string name="pw_title">Ubah kata sandi?</string>
+    <string name="pw_message">Tautan untuk mengatur ulang kata sandi akan dikirim ke %1$s.</string>
+    <string name="pw_send">Kirim</string>
+    <string name="pw_sent">Tautan dikirim. Periksa emailmu.</string>
+    <string name="pw_failed">Gagal mengirim tautan. Periksa koneksi lalu coba lagi.</string>
+    <string name="pw_no_email">Akun ini tidak memiliki email.</string>
+
+    <string name="about_message">KENCANA\nVersi %1$s</string>
+
+    <string name="theme_system">Ikuti Sistem (System Default)</string>
+    <string name="theme_light">Terang (Light)</string>
+    <string name="theme_dark">Gelap (Dark)</string>
+    <string name="theme_value_system">Sistem</string>
+    <string name="theme_value_light">Terang</string>
+    <string name="theme_value_dark">Gelap</string>
+    <string name="ok">OK</string>
+</resources>

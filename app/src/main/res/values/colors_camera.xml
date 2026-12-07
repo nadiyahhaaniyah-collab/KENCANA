@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Warna khusus halaman Camera (tidak mengubah warna lain di colors.xml) -->
+    <color name="cam_top">#5E7F68</color>
+    <color name="cam_bottom">#173D32</color>
+    <color name="cam_frame_fallback">#1F4A3B</color>
+    <color name="cam_glass">#33FFFFFF</color>
+    <color name="cam_glass_dark">#66173D32</color>
+</resources>

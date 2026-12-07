@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.KENCANA" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/forest_soft</item>
+        <item name="colorOnPrimary">@color/soft_white</item>
+        <item name="colorAccent">@color/sage_green</item>
+        <item name="colorControlActivated">@color/sage_green</item>
+        <item name="colorSurface">@color/card_surface</item>
+        <item name="colorOnSurface">@color/primary_text</item>
+        <item name="colorSecondaryContainer">@color/surface_secondary</item>
+        <item name="colorOnSecondaryContainer">@color/deep_forest</item>
+
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:colorAccent">@color/sage_green</item>
+        <item name="android:colorBackgroundFloating">@color/card_surface</item>
+        <item name="android:textColorPrimary">@color/primary_text</item>
+        <item name="android:textColorSecondary">@color/secondary_text</item>
+        <item name="android:statusBarColor">@color/surface_light</item>
+        <item name="android:navigationBarColor">@color/card_surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowBackground">@color/surface_light</item>
+    </style>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Main Botanical Palette -->
+    <color name="deep_forest">#173D32</color>
+    <color name="forest_soft">#426B57</color>
+    <color name="sage_green">#82977A</color>
+    <color name="soft_cream">#E8E5D5</color>
+    <color name="dusty_rose">#D7A69C</color>
+    <color name="midnight_blue">#263B50</color>
+    <color name="soft_white">#FFFDF7</color>
+
+    <!-- Text Colors -->
+    <color name="primary_text">#26382E</color>
+    <color name="secondary_text">#777D70</color>
+    <color name="disabled_text">#A6AA9F</color>
+
+    <!-- Surface Colors -->
+    <color name="surface_light">#FFFDF7</color>
+    <color name="surface_secondary">#F3F1E8</color>
+    <color name="surface_dark">#172B25</color>
+    <color name="surface_dark_secondary">#263B32</color>
+
+    <!-- Utility Colors -->
+    <color name="divider_color">#DDDCD1</color>
+    <color name="error_color">#B94B4B</color>
+    <color name="success_color">#426B57</color>
+
+    <!-- Color Hunt Categories -->
+    <color name="hunt_dark_text">#26382E</color>
+    <color name="hunt_black">#252525</color>
+    <color name="hunt_white">#FFFFFF</color>
+    <color name="hunt_red">#D95757</color>
+    <color name="hunt_green">#568A60</color>
+    <color name="hunt_yellow">#E6C75A</color>
+    <color name="hunt_blue">#5687C7</color>
+    <color name="hunt_pink">#D98FAF</color>
+    <color name="hunt_purple">#9276C5</color>
+    <color name="hunt_orange">#E99450</color>
+
+</resources>

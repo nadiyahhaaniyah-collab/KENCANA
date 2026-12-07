@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.KENCANA" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Warna utama KENCANA (menggantikan ungu bawaan Material) -->
+        <item name="colorPrimary">@color/forest_soft</item>
+        <item name="colorOnPrimary">@color/soft_white</item>
+        <item name="colorAccent">@color/forest_soft</item>
+        <item name="colorControlActivated">@color/forest_soft</item>
+        <item name="colorSurface">@color/soft_white</item>
+        <item name="colorSecondaryContainer">@color/soft_cream</item>
+        <item name="colorOnSecondaryContainer">@color/deep_forest</item>
+
+        <item name="android:fontFamily">sans-serif</item>
+        <!-- Cegah "mode gelap paksa" bawaan HP membalik warna tema Terang -->
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:colorAccent">@color/forest_soft</item>
+        <item name="android:statusBarColor">@color/surface_light</item>
+        <item name="android:navigationBarColor">@color/surface_light</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">@color/surface_light</item>
+    </style>
+
+    <style name="Theme.KENCANA" parent="Base.Theme.KENCANA" />
+
+    <style name="ChipText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+        <item name="android:textColor">@color/primary_text</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+</resources>

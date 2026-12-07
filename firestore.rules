@@ -1,0 +1,150 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function uid() {
+      return request.auth.uid;
+    }
+
+    function friendshipId(a, b) {
+      return a < b ? (a + '_' + b) : (b + '_' + a);
+    }
+
+    function isAcceptedFriend(a, b) {
+      let id = friendshipId(a, b);
+      return exists(/databases/$(database)/documents/friendships/$(id))
+        && get(/databases/$(database)/documents/friendships/$(id)).data.status == 'accepted';
+    }
+
+    function canViewMomentData(m) {
+      return signedIn() && (
+        m.ownerId == uid()
+        || (
+          m.audience == 'all_friends'
+          && uid() in m.viewerIds
+          && isAcceptedFriend(m.ownerId, uid())
+        )
+        || (
+          m.audience == 'specific_friends'
+          && uid() in m.allowedFriendIds
+          && uid() in m.viewerIds
+          && isAcceptedFriend(m.ownerId, uid())
+        )
+      );
+    }
+
+    function validSharedMomentWrite(m) {
+      return signedIn()
+        && m.ownerId == uid()
+        && m.audience in ['all_friends', 'specific_friends']
+        && m.viewerIds is list
+        && m.allowedFriendIds is list
+        && (
+          m.audience == 'all_friends'
+          || (m.audience == 'specific_friends' && m.viewerIds == m.allowedFriendIds)
+        );
+    }
+
+    // Direktori profil publik, keunikan username, dan backup momen pribadi
+    match /users/{userId} {
+      allow read: if signedIn();
+      allow write: if signedIn() && userId == uid();
+
+      match /moments/{momentId} {
+        allow read, write: if signedIn() && userId == uid();
+
+        match /photos/{photoId} {
+          allow read, write: if signedIn() && userId == uid();
+        }
+      }
+    }
+
+    match /usernames/{name} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == uid();
+      allow update: if signedIn()
+        && resource.data.uid == uid()
+        && request.resource.data.uid == uid();
+      allow delete: if signedIn() && resource.data.uid == uid();
+    }
+
+    // Sistem pertemanan dua arah: hanya participants yang boleh membaca/mengubah
+    match /friendships/{pairId} {
+      allow read: if signedIn() && uid() in resource.data.participants;
+      allow create: if signedIn()
+        && uid() in request.resource.data.participants
+        && request.resource.data.requesterId == uid()
+        && request.resource.data.status == 'pending';
+      allow update: if signedIn()
+        && uid() in resource.data.participants
+        && request.resource.data.participants == resource.data.participants
+        && request.resource.data.user1 == resource.data.user1
+        && request.resource.data.user2 == resource.data.user2
+        && (
+          (request.resource.data.status in ['accepted', 'rejected']
+            && resource.data.status == 'pending'
+            && resource.data.requesterId != uid())
+          || (request.resource.data.status == 'pending'
+            && resource.data.status == 'rejected'
+            && request.resource.data.requesterId == uid())
+        );
+    }
+
+    // Friends Hunt rooms
+    match /rooms/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.hostUid == uid();
+      allow update: if signedIn()
+        && (uid() in resource.data.memberIds || uid() in request.resource.data.memberIds);
+
+      match /entries/{entryId} {
+        allow read, write: if signedIn()
+          && uid() in get(/databases/$(database)/documents/rooms/$(code)).data.memberIds;
+      }
+
+      match /photos/{photoId} {
+        allow read, write: if signedIn()
+          && uid() in get(/databases/$(database)/documents/rooms/$(code)).data.memberIds;
+      }
+
+      match /likes/{likeId} {
+        allow read: if signedIn()
+          && uid() in get(/databases/$(database)/documents/rooms/$(code)).data.memberIds;
+        allow create: if signedIn()
+          && uid() in get(/databases/$(database)/documents/rooms/$(code)).data.memberIds
+          && request.resource.data.likerUid == uid();
+        allow delete: if signedIn()
+          && uid() in get(/databases/$(database)/documents/rooms/$(code)).data.memberIds
+          && resource.data.likerUid == uid();
+      }
+    }
+
+    // Friends Moments: hanya owner atau teman accepted sesuai audience
+    match /sharedMoments/{momentId} {
+      allow list: if signedIn() && (
+        resource.data.ownerId == uid()
+        || uid() in resource.data.viewerIds
+      );
+      allow get: if canViewMomentData(resource.data);
+      allow create: if validSharedMomentWrite(request.resource.data);
+      allow update: if signedIn()
+        && resource.data.ownerId == uid()
+        && validSharedMomentWrite(request.resource.data);
+      allow delete: if signedIn() && resource.data.ownerId == uid();
+
+      match /photos/{photoId} {
+        allow get, list: if canViewMomentData(
+          get(/databases/$(database)/documents/sharedMoments/$(momentId)).data
+        );
+        allow create, update: if signedIn()
+          && getAfter(/databases/$(database)/documents/sharedMoments/$(momentId)).data.ownerId == uid();
+        allow delete: if signedIn()
+          && get(/databases/$(database)/documents/sharedMoments/$(momentId)).data.ownerId == uid();
+      }
+    }
+  }
+}

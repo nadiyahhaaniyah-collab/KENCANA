@@ -8,6 +8,7 @@ import android.graphics.Typeface
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
+import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -19,10 +20,8 @@ import java.text.DateFormat
 import java.util.Date
 
 /**
- * Pengaturan, per bagian: Akun (Edit Profile, Informasi Akun, Ubah Kata Sandi),
+ * Pengaturan, per bagian: Akun (Edit Profile, Informasi Akun, Ubah Kata Sandi, Hapus Akun),
  * Privasi, Tampilan (Tema), Lainnya (Tentang, Keluar).
- * Notifikasi dan Hapus Akun sengaja tidak ada: belum ada mekanisme notifikasi, dan
- * penghapusan akun belum bisa membersihkan data room Firestore dengan aman.
  */
 class SettingsActivity : KencanaActivity() {
 
@@ -72,7 +71,8 @@ class SettingsActivity : KencanaActivity() {
                 startActivity(Intent(this, EditProfileActivity::class.java))
             },
             row(R.string.settings_account_info) { showAccountInfo() },
-            row(R.string.settings_change_password) { confirmPasswordReset() }
+            row(R.string.settings_change_password) { confirmPasswordReset() },
+            row(R.string.settings_delete_account, danger = true) { confirmDeleteAccount() }
         ))
         list.addView(section(R.string.settings_section_privacy,
             row(R.string.settings_privacy) {
@@ -268,6 +268,57 @@ class SettingsActivity : KencanaActivity() {
             .create()
         activeDialog = dialog
         dialog.show()
+    }
+
+    private fun confirmDeleteAccount() {
+        val content = layoutInflater.inflate(R.layout.dialog_delete_account, null)
+        val etPassword = content.findViewById<EditText>(R.id.etDeletePassword)
+        val tvError = content.findViewById<TextView>(R.id.tvDeleteError)
+
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.delete_account_title)
+            .setView(content)
+            .setPositiveButton(R.string.delete_account_confirm, null)
+            .setNegativeButton(R.string.cancel, null)
+            .create()
+        activeDialog = dialog
+        dialog.show()
+
+        val confirmBtn = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+        val cancelBtn = dialog.getButton(AlertDialog.BUTTON_NEGATIVE)
+        confirmBtn.setTextColor(getColor(R.color.error_color))
+
+        confirmBtn.setOnClickListener {
+            val password = etPassword.text.toString()
+            if (password.isEmpty()) {
+                tvError.setText(R.string.err_password_required)
+                tvError.visibility = View.VISIBLE
+                return@setOnClickListener
+            }
+            tvError.visibility = View.GONE
+            dialog.setCancelable(false)
+            confirmBtn.isEnabled = false
+            cancelBtn.isEnabled = false
+            confirmBtn.setText(R.string.delete_account_loading)
+            etPassword.isEnabled = false
+
+            AccountDeletion.execute(this, password) { result ->
+                if (isFinishing || isDestroyed) return@execute
+                result.onSuccess {
+                    dialog.dismiss()
+                    Toast.makeText(applicationContext, R.string.delete_account_done, Toast.LENGTH_LONG).show()
+                    goToAuth()
+                }.onFailure { err ->
+                    dialog.setCancelable(true)
+                    confirmBtn.isEnabled = true
+                    cancelBtn.isEnabled = true
+                    confirmBtn.setText(R.string.delete_account_confirm)
+                    etPassword.isEnabled = true
+                    tvError.setText(AccountDeletion.errorMessageRes(err))
+                    tvError.visibility = View.VISIBLE
+                }
+            }
+        }
     }
 
     private fun goToAuth() {

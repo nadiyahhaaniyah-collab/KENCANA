@@ -93,6 +93,7 @@ service cloud.firestore {
             && resource.data.status == 'rejected'
             && request.resource.data.requesterId == uid())
         );
+      allow delete: if signedIn() && uid() in resource.data.participants;
     }
 
     // Friends Hunt rooms

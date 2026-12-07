@@ -193,6 +193,9 @@
     <string name="auth_submit_login">Masuk</string>
     <string name="auth_submit_register">Buat Akun</string>
     <string name="auth_loading">Memproses…</string>
+    <string name="auth_forgot_password">Lupa kata sandi?</string>
+    <string name="auth_forgot_title">Atur ulang kata sandi</string>
+    <string name="auth_forgot_message">Masukkan email akunmu. Kami akan mengirimkan tautan untuk mengatur ulang kata sandi.</string>
 
     <string name="err_name_required">Nama wajib diisi</string>
     <string name="err_name_short">Nama minimal 2 karakter</string>

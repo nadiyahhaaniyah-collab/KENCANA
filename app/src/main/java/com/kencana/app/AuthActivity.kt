@@ -1,6 +1,8 @@
 package com.kencana.app
 
 import android.app.Activity
+import android.app.AlertDialog
+import android.app.Dialog
 import android.content.Intent
 import android.graphics.Typeface
 import android.os.Bundle
@@ -9,6 +11,7 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.TextView
+import android.widget.Toast
 import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.FirebaseTooManyRequestsException
 import com.google.firebase.auth.FirebaseAuth
@@ -31,9 +34,11 @@ class AuthActivity : KencanaActivity() {
     private lateinit var tvNameError: TextView
     private lateinit var tvEmailError: TextView
     private lateinit var tvPasswordError: TextView
+    private lateinit var tvForgotPassword: TextView
     private lateinit var tvFormError: TextView
     private lateinit var btnSubmit: TextView
 
+    private var activeDialog: Dialog? = null
     private var isRegister = false
     private var isLoading = false
 
@@ -58,6 +63,7 @@ class AuthActivity : KencanaActivity() {
         tvNameError = findViewById(R.id.tvNameError)
         tvEmailError = findViewById(R.id.tvEmailError)
         tvPasswordError = findViewById(R.id.tvPasswordError)
+        tvForgotPassword = findViewById(R.id.tvForgotPassword)
         tvFormError = findViewById(R.id.tvFormError)
         btnSubmit = findViewById(R.id.btnSubmit)
 
@@ -65,6 +71,7 @@ class AuthActivity : KencanaActivity() {
 
         tabLogin.setOnClickListener { if (!isLoading) { isRegister = false; renderMode() } }
         tabRegister.setOnClickListener { if (!isLoading) { isRegister = true; renderMode() } }
+        tvForgotPassword.setOnClickListener { if (!isLoading) showForgotPasswordDialog() }
         btnSubmit.setOnClickListener { submit() }
         etPassword.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) {
@@ -83,6 +90,12 @@ class AuthActivity : KencanaActivity() {
         outState.putBoolean(KEY_REGISTER, isRegister)
     }
 
+    override fun onDestroy() {
+        activeDialog?.dismiss()
+        activeDialog = null
+        super.onDestroy()
+    }
+
     // ------------------------------------------------------------------
     // Tampilan
     // ------------------------------------------------------------------
@@ -91,6 +104,7 @@ class AuthActivity : KencanaActivity() {
         styleTab(tabLogin, !isRegister)
         styleTab(tabRegister, isRegister)
         layoutName.visibility = if (isRegister) View.VISIBLE else View.GONE
+        tvForgotPassword.visibility = if (isRegister) View.GONE else View.VISIBLE
         btnSubmit.setText(if (isRegister) R.string.auth_submit_register else R.string.auth_submit_login)
         clearErrors()
     }
@@ -110,7 +124,60 @@ class AuthActivity : KencanaActivity() {
         } else {
             btnSubmit.setText(if (isRegister) R.string.auth_submit_register else R.string.auth_submit_login)
         }
-        listOf(etName, etEmail, etPassword).forEach { it.isEnabled = !loading }
+        listOf(etName, etEmail, etPassword, tvForgotPassword).forEach { it.isEnabled = !loading }
+    }
+
+    private fun showForgotPasswordDialog() {
+        val content = layoutInflater.inflate(R.layout.dialog_forgot_password, null)
+        val etResetEmail = content.findViewById<EditText>(R.id.etResetEmail)
+        val tvResetError = content.findViewById<TextView>(R.id.tvResetError)
+
+        val currentEmail = etEmail.text.toString().trim()
+        if (currentEmail.isNotEmpty()) {
+            etResetEmail.setText(currentEmail)
+            etResetEmail.setSelection(currentEmail.length)
+        }
+
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.auth_forgot_title)
+            .setView(content)
+            .setPositiveButton(R.string.pw_send, null)
+            .setNegativeButton(R.string.cancel, null)
+            .create()
+        activeDialog = dialog
+        dialog.show()
+
+        // Tahan dialog tetap terbuka bila input/kirim gagal agar pesan error terlihat
+        val sendBtn = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+        sendBtn.setOnClickListener {
+            val email = etResetEmail.text.toString().trim()
+            if (email.isEmpty()) {
+                showError(tvResetError, R.string.err_email_required)
+                return@setOnClickListener
+            }
+            if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                showError(tvResetError, R.string.err_email_invalid)
+                return@setOnClickListener
+            }
+
+            tvResetError.visibility = View.GONE
+            sendBtn.isEnabled = false
+            sendBtn.setText(R.string.auth_loading)
+            etResetEmail.isEnabled = false
+
+            auth.sendPasswordResetEmail(email).addOnCompleteListener { task ->
+                if (isFinishing || isDestroyed) return@addOnCompleteListener
+                if (task.isSuccessful) {
+                    dialog.dismiss()
+                    Toast.makeText(this, R.string.pw_sent, Toast.LENGTH_LONG).show()
+                } else {
+                    sendBtn.isEnabled = true
+                    sendBtn.setText(R.string.pw_send)
+                    etResetEmail.isEnabled = true
+                    showError(tvResetError, errorMessage(task.exception))
+                }
+            }
+        }
     }
 
     private fun showError(view: TextView, messageRes: Int) {

@@ -13,7 +13,7 @@ Proyek ini dibuat untuk memenuhi **Ujian Akhir Semester (UAS) Mata Kuliah Mobile
 | Keterangan | Detail |
 | --- | --- |
 | **Nama** | Nadiyah Haaniyah Hasibuan |
-| **NIM** | *240170188* |
+| **NIM** | 240170188 |
 | **Nama Aplikasi** | KENCANA (`com.kencana.app`) |
 | **Versi Rilis** | `1.0.4` (`versionCode: 5`) |
 | **Repository GitHub** | https://github.com/nadiyahhaaniyah-collab/KENCANA |
@@ -26,7 +26,7 @@ Proyek ini dibuat untuk memenuhi **Ujian Akhir Semester (UAS) Mata Kuliah Mobile
 1. **Autentikasi Pengguna (Firebase Authentication)**
    - Registrasi akun baru dengan validasi nama, format email, dan kata sandi.
    - Login dengan sesi tersimpan otomatis sehingga tidak perlu login ulang saat aplikasi dibuka kembali.
-   - Fitur **Lupa kata sandi?** pada halaman Login serta **Ubah kata sandi** & **Keluar (Logout)** di halaman Pengaturan.
+   - Fitur **Lupa kata sandi?** pada halaman Login serta **Ubah kata sandi**, **Keluar (Logout)**, dan **Hapus Akun** (dengan verifikasi ulang kata sandi serta pembersihan data lokal & cloud) di halaman Pengaturan.
    - Pesan error yang informatif untuk kesalahan input maupun kendala jaringan.
 
 2. **Kamera & Pengelolaan Data Momen (CRUD + Penyimpanan Persisten)**
@@ -50,7 +50,8 @@ Proyek ini dibuat untuk memenuhi **Ujian Akhir Semester (UAS) Mata Kuliah Mobile
    - **Friends Hunt:** Buat atau gabung room dengan kode 6 karakter dalam mode **Solo** maupun **Team** (*Shared Grid*) secara real-time via Firestore, lengkap dengan statistik, papan peringkat peserta, dan fitur *like*.
 
 6. **Pertemanan, Profil, & Tema (Light / Dark Mode)**
-   - Cari teman berdasarkan username, kirim/terima permintaan pertemanan, dan lihat momen teman.
+   - Cari teman berdasarkan username, kirim/terima/tolak permintaan pertemanan, hapus teman (*unfriend*), dan lihat momen teman.
+   - Sinkronisasi daftar riwayat Hunt yang dihapus ke akun Firestore agar statistik tetap konsisten lintas instalasi.
    - Pengaturan tema **Terang**, **Gelap (Dark Mode)**, atau **Ikuti Sistem** dengan palet warna Material 3.
 
 ---
@@ -81,7 +82,7 @@ Setiap momen disimpan sebagai pasangan file foto (`.jpg`) dan metadata (`.json`)
 - `sharedToProfile`, `allowedFriendIds`, `cloudId`
 
 ### 2. Koleksi Cloud Firestore (`firestore.rules`)
-- `users/{userId}` — Profil pengguna publik & subkoleksi backup `moments/{momentId}/photos/{photoId}`
+- `users/{userId}` — Profil pengguna publik, daftar riwayat Hunt tersembunyi (`hiddenRoomCodes`), & subkoleksi backup `moments/{momentId}/photos/{photoId}`
 - `usernames/{name}` — Indeks keunikan username
 - `friendships/{pairId}` — Relasi permintaan & status pertemanan dua arah (`pending`, `accepted`, `rejected`)
 - `rooms/{code}` — Data room Friends Hunt beserta subkoleksi `entries`, `photos`, dan `likes`

@@ -13,7 +13,7 @@ Proyek ini dibuat untuk memenuhi **Ujian Akhir Semester (UAS) Mata Kuliah Mobile
 | Keterangan | Detail |
 | --- | --- |
 | **Nama** | Nadiyah Haaniyah Hasibuan |
-| **NIM** | *(Isi NIM Anda)* |
+| **NIM** | *240170188* |
 | **Nama Aplikasi** | KENCANA (`com.kencana.app`) |
 | **Versi Rilis** | `1.0.2` (`versionCode: 3`) |
 | **Repository GitHub** | https://github.com/nadiyahhaaniyah-collab/KENCANA |
